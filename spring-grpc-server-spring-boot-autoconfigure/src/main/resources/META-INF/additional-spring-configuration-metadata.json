@@ -17,7 +17,7 @@
       "name": "spring.grpc.server.inprocess.exclusive",
       "type": "java.lang.Boolean",
       "description": "Whether the inprocess server factory should be the only server factory available. When the value is true, no other server factory will be configured.",
-      "defaultValue": true
+      "defaultValue": false
     },
     {
       "name": "spring.grpc.server.observation.enabled",

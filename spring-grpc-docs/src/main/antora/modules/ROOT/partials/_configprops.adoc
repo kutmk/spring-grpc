@@ -23,7 +23,7 @@
 |spring.grpc.client.default-stub-factory |  | Default stub factory to use for all channels.
 |spring.grpc.client.enabled | `+++true+++` | Whether to enable client autoconfiguration.
 |spring.grpc.client.inprocess.enabled | `+++true+++` | Whether to configure the in-process channel factory.
-|spring.grpc.client.inprocess.exclusive | `+++true+++` | Whether the inprocess channel factory should be the only channel factory available. When the value is true, no other channel factory will be configured.
+|spring.grpc.client.inprocess.exclusive | `+++false+++` | Whether the inprocess channel factory should be the only channel factory available. When the value is true, no other channel factory will be configured.
 |spring.grpc.client.observation.enabled | `+++true+++` | Whether to enable Observations on the client.
 |spring.grpc.server.address |  | The address to bind to in the form 'host:port' or a pseudo URL like 'static://host:port'. When the address is set it takes precedence over any configured host/port values.
 |spring.grpc.server.enabled | `+++true+++` | Whether to enable server autoconfiguration.
@@ -35,7 +35,7 @@
 |spring.grpc.server.health.actuator.update-rate | `+++5s+++` | How often to update the health status.
 |spring.grpc.server.health.enabled | `+++true+++` | Whether to auto-configure Health feature on the gRPC server.
 |spring.grpc.server.host | `+++*+++` | Server host to bind to. The default is any IP address ('*').
-|spring.grpc.server.inprocess.exclusive | `+++true+++` | Whether the inprocess server factory should be the only server factory available. When the value is true, no other server factory will be configured.
+|spring.grpc.server.inprocess.exclusive | `+++false+++` | Whether the inprocess server factory should be the only server factory available. When the value is true, no other server factory will be configured.
 |spring.grpc.server.inprocess.name |  | The name of the in-process server or null to not start the in-process server.
 |spring.grpc.server.keep-alive.max-age |  | Maximum time a connection may exist before being gracefully terminated (default infinite).
 |spring.grpc.server.keep-alive.max-age-grace |  | Maximum time for graceful connection termination (default infinite).

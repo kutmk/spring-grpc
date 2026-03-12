@@ -283,6 +283,29 @@ class GrpcClientAutoConfigurationTests {
 	}
 
 	@Test
+	void whenInProcessExclusivePropNotSetDoesAutoconfigureShadedNettyWithInProcess() {
+		this.contextRunner()
+			.run((context) -> assertThat(context).getBeans(GrpcChannelFactory.class)
+				.containsOnlyKeys("shadedNettyGrpcChannelFactory", "inProcessGrpcChannelFactory"));
+	}
+
+	@Test
+	void whenInProcessExclusivePropSetToFalseDoesAutoconfigureShadedNettyWithInProcess() {
+		this.contextRunner()
+			.withPropertyValues("spring.grpc.client.inprocess.exclusive=false")
+			.run((context) -> assertThat(context).getBeans(GrpcChannelFactory.class)
+				.containsOnlyKeys("shadedNettyGrpcChannelFactory", "inProcessGrpcChannelFactory"));
+	}
+
+	@Test
+	void whenInProcessExclusivePropSetToTrueDoesOnlyAutoconfigureInProcess() {
+		this.contextRunner()
+			.withPropertyValues("spring.grpc.client.inprocess.exclusive=true")
+			.run((context) -> assertThat(context).getBeans(GrpcChannelFactory.class)
+				.containsOnlyKeys("inProcessGrpcChannelFactory"));
+	}
+
+	@Test
 	void whenInProcessIsNotOnClasspathDoesNotAutoconfigureInProcess() {
 		this.contextRunner()
 			.withClassLoader(new FilteredClassLoader(InProcessChannelBuilder.class))

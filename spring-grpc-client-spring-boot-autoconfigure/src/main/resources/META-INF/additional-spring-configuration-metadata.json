@@ -17,7 +17,7 @@
       "name": "spring.grpc.client.inprocess.exclusive",
       "type": "java.lang.Boolean",
       "description": "Whether the inprocess channel factory should be the only channel factory available. When the value is true, no other channel factory will be configured.",
-      "defaultValue": true
+      "defaultValue": false
     },
     {
       "name": "spring.grpc.client.observation.enabled",

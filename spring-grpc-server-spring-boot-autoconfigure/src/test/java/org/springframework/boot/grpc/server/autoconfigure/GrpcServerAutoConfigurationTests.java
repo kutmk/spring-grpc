@@ -247,6 +247,30 @@ class GrpcServerAutoConfigurationTests {
 	}
 
 	@Test
+	void whenInProcessExclusivePropNotSetDoesAutoconfigureShadedNettyWithInProcess() {
+		this.contextRunner()
+			.withPropertyValues("spring.grpc.server.inprocess.name=foo")
+			.run((context) -> assertThat(context).getBeans(GrpcServerFactory.class)
+				.containsOnlyKeys("shadedNettyGrpcServerFactory", "inProcessGrpcServerFactory"));
+	}
+
+	@Test
+	void whenInProcessExclusivePropSetToFalseDoesAutoconfigureShadedNettyWithInProcess() {
+		this.contextRunner()
+			.withPropertyValues("spring.grpc.server.inprocess.name=foo", "spring.grpc.server.inprocess.exclusive=false")
+			.run((context) -> assertThat(context).getBeans(GrpcServerFactory.class)
+				.containsOnlyKeys("shadedNettyGrpcServerFactory", "inProcessGrpcServerFactory"));
+	}
+
+	@Test
+	void whenInProcessExclusivePropSetToTrueDoesOnlyAutoconfigureInProcess() {
+		this.contextRunner()
+			.withPropertyValues("spring.grpc.server.inprocess.name=foo", "spring.grpc.server.inprocess.exclusive=true")
+			.run((context) -> assertThat(context).getBeans(GrpcServerFactory.class)
+				.containsOnlyKeys("inProcessGrpcServerFactory"));
+	}
+
+	@Test
 	void whenShadedNettyAndNettyNotOnClasspathNoServerFactoryIsAutoConfigured() {
 		this.contextRunner()
 			.withClassLoader(new FilteredClassLoader(NettyServerBuilder.class,
